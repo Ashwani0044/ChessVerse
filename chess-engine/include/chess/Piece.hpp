@@ -27,6 +27,7 @@ namespace Chess {
         Piece(PieceType t, Color c) : type(t), color(c) {}
 
         bool isEmpty() const { // checks whether the square is empty
+            // const means this function cannot modify the object
             return type == PieceType::None;
         }
     };
