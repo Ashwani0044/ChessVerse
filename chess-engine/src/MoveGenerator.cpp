@@ -63,7 +63,34 @@ namespace Chess {
                     col += directions[i][1];
                 }
             }
+
+            return moves;
         }
+
+        // Adds a pawn move, handling promotion when necessary.
+        void addPawnMove(
+            std::vector<Move>& moves,
+            Square from,
+            Square to,
+            Color pawnColor
+        ) {
+            // White promotes on row 0; Black promotes on row 7.
+            int promotionRow = (pawnColor == Color::White) ? 0 : 7;
+
+            if (to.row == promotionRow) {
+
+                // Generate all four promotion choices.
+                moves.emplace_back(from, to, PieceType::Queen);
+                moves.emplace_back(from, to, PieceType::Rook);
+                moves.emplace_back(from, to, PieceType::Bishop);
+                moves.emplace_back(from, to, PieceType::Knight);
+
+            } else {
+                moves.emplace_back(from, to);
+            }
+        }
+
+    }
 
 std::vector<Move> MoveGenerator::generatePawnMoves(
     const Board& board,
@@ -100,9 +127,11 @@ std::vector<Move> MoveGenerator::generatePawnMoves(
 
         if (nextPiece.isEmpty()) {
 
-            moves.emplace_back(
+            addPawnMove(
+                moves,
                 position,
-                Square(nextRow, position.col)
+                Square(nextRow, position.col),
+                pawn.color
             );
 
             // RULE 2: Move two squares on the first move.
@@ -116,9 +145,11 @@ std::vector<Move> MoveGenerator::generatePawnMoves(
                 );
 
                 if (doublePiece.isEmpty()) {
-                    moves.emplace_back(
+                    addPawnMove(
+                        moves,
                         position,
-                        Square(doubleRow, position.col)
+                        Square(nextRow, position.col),
+                        pawn.color
                     );
                 }
             }
@@ -140,9 +171,11 @@ std::vector<Move> MoveGenerator::generatePawnMoves(
             // Capture only an opponent's piece.
             if (!target.isEmpty() && target.color != pawn.color) {
 
-                moves.emplace_back(
+                addPawnMove(
+                    moves,
                     position,
-                    Square(captureRow, captureCol)
+                    Square(captureRow, captureCol),
+                    pawn.color
                 );
             }
         }

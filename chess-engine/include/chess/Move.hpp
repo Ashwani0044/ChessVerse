@@ -20,7 +20,15 @@ namespace Chess {
         Square from;
         Square to;
 
-        Move(Square start, Square destination) : from(start), to(destination) {}
+        PieceType promotion;
+
+
+        Move(Square start, Square destination) : from(start), to(destination), promotion(PieceType::None) {}
+
+        Move(Square start, Square destination, PieceType promotedPiece)
+        : from(start),
+          to(destination),
+          promotion(promotedPiece) {}
         
     };
 
